@@ -3,9 +3,16 @@
 namespace FirstTask
 {
 
+    public class Result
+    {
+        public int Max;
+        public int Min;
+        public int Avg;
+    }
+
     public class Logic
     {
-        public static int[] Compare(int a, int b, int c)
+        public static Result Compare(int a, int b, int c)
         {
             var max = a;
             var min = a;
@@ -28,7 +35,7 @@ namespace FirstTask
 
             }
 
-            return new int[] { max, min, avg };
+            return new Result { Max=max, Min=min, Avg=avg };
             
         }
     }
@@ -58,9 +65,9 @@ namespace FirstTask
             }
             else
             {
-                Console.WriteLine("Самое большое число: " + result[0]);
-                Console.WriteLine("Самое маленькое число: " + result[1]);
-                Console.WriteLine("Среднее число: " + result[2]);
+                Console.WriteLine("Самое большое число: " + result.Max);
+                Console.WriteLine("Самое маленькое число: " + result.Min);
+                Console.WriteLine("Среднее число: " + result.Avg);
             }
 
         }

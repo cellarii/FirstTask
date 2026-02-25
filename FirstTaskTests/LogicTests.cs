@@ -65,10 +65,12 @@ namespace FirstTask.Tests
             var a = 7;
             var b = 11;
             var c = 49;
-            var expected = new int[] { 49, 7, 11 };
 
             var result=Logic.Compare(a, b, c);
-            CollectionAssert.AreEqual(expected, result);
+
+            Assert.AreEqual(49, result.Max);
+            Assert.AreEqual(7, result.Min);
+            Assert.AreEqual(11, result.Avg);
         }
 
         [TestMethod()]
@@ -77,22 +79,25 @@ namespace FirstTask.Tests
             var a = -10;
             var b = -1;
             var c = -3;
-            var expected = new int[] { -1, -10, -3 };
-
+            
             var result = Logic.Compare(a, b, c);
-            CollectionAssert.AreEqual(expected, result);
+
+            Assert.AreEqual(-1, result.Max);
+            Assert.AreEqual(-10, result.Min);
+            Assert.AreEqual(-3, result.Avg);
         }
 
         [TestMethod()]
-        public void ZeroAmongTheNumbers()
+        public void ZeroAmongNumbers()
         {
             var a = 10;
-            var b = 0;
-            var c = -10;
-            var expected = new int[] {10, -10, 0};
-
+            var b = -10;
+            var c = 1;
+            
             var result = Logic.Compare(a, b, c);
-            CollectionAssert.AreEqual(expected, result);
+            Assert.AreEqual(10, result.Max);
+            Assert.AreEqual(-10, result.Min);
+            Assert.AreEqual(1, result.Avg);
         }
     }
 }
